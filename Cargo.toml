@@ -6,6 +6,7 @@ description = "A zero-copy, allocation-minimal CORS decision engine that returns
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/HassanSharara/cors"
 homepage = "https://github.com/HassanSharara"
+authors = ["Hassan Sharara"]
 readme = "README.md"
 keywords = ["cors", "http", "middleware", "bytes", "no-alloc"]
 categories = ["web-programming", "network-programming"]
