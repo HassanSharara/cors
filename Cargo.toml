@@ -1,5 +1,5 @@
 [package]
-name = "cors"
+name = "cors-core"
 version = "0.1.0"
 edition = "2021"
 description = "A zero-copy, allocation-minimal CORS decision engine that returns raw (key, value) byte pairs for any HTTP framework."
