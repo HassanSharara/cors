@@ -255,4 +255,55 @@ impl Cors {
             CorsDecision::Simple(headers)
         }
     }
+
+
+    /// The static (non-request-dependent) headers this policy would send,
+    /// independent of any particular request. Skips `evaluate()` entirely
+    /// and allocates nothing — `callback` is invoked once per header with
+    /// `(name, value)` as raw bytes; do your own parsing/insertion inside
+    /// it.
+    ///
+    /// Excludes anything that only exists because of a specific request:
+    /// - `Access-Control-Allow-Origin` (depends on the incoming `Origin`,
+    ///   or is a fixed wildcard — see [`static_allow_origin`] for the
+    ///   wildcard case)
+    /// - `Vary`
+    /// - `Access-Control-Allow-Headers` when the policy is `Mirror` or
+    ///   `Any` (both depend on `Access-Control-Request-Headers`)
+    /// - `Access-Control-Allow-Private-Network` (depends on the request
+    ///   flag)
+    ///
+    /// [`static_allow_origin`]: Self::static_allow_origin
+    pub fn static_headers<F>(&self, mut callback: F)
+    where
+        F: FnMut(&str, &[u8]),
+    {
+        fn name_str(b: &Bytes) -> &str {
+            std::str::from_utf8(b).unwrap_or("")
+        }
+
+        if self.allow_credentials {
+            let name = header_names::allow_credentials();
+            callback(name_str(&name), header_names::TRUE);
+        }
+
+        let name = header_names::allow_methods();
+        callback(name_str(&name), self.allow_methods.as_bytes());
+
+        if let AllowHeaders::List(list) = &self.allow_headers {
+            let name = header_names::allow_headers();
+            callback(name_str(&name), &**list);
+        }
+
+        if let Some(ma) = &self.max_age {
+            let name = header_names::max_age();
+            callback(name_str(&name), ma.as_bytes());
+        }
+
+        if let Some(eh) = &self.expose_headers {
+            let name = header_names::expose_headers();
+            callback(name_str(&name), eh.as_bytes());
+        }
+    }
+
 }

@@ -66,6 +66,12 @@ let cors = Cors::builder()
     .unwrap();
 
 
+cors.static_headers(|key,value| println!(
+  "sender.set_header({:?}, {:?})",
+  key,
+  String::from_utf8_lossy(value)
+));
+
 // Skips the per-build join+allocation entirely — stored as a
 // pointer+length for the life of the policy.
 // .allow_methods_str("GET, POST, PUT, DELETE")

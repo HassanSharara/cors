@@ -70,6 +70,13 @@ fn build_cors() -> Cors {
 fn main() {
     let cors = build_cors();
 
+    cors.static_headers(|key,value| println!(
+        "sender.set_header({:?}, {:?})",
+        key,
+        String::from_utf8_lossy(value)
+    ));
+    println!("static headers end");
+    
     // Simulated preflight, just to show evaluate()'s output shape.
     let decision = cors.evaluate(
         b"OPTIONS",
@@ -78,6 +85,8 @@ fn main() {
         Some(b"content-type"),
         false,
     );
+
+
 
     if let CorsDecision::Preflight(headers) = decision {
         for (key, value) in headers.iter() {
