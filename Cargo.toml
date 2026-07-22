@@ -1,0 +1,17 @@
+[package]
+name = "cors"
+version = "0.1.0"
+edition = "2021"
+description = "A zero-copy, allocation-minimal CORS decision engine that returns raw (key, value) byte pairs for any HTTP framework."
+license = "MIT OR Apache-2.0"
+repository = "https://example.com/cors-core"
+readme = "README.md"
+keywords = ["cors", "http", "middleware", "bytes", "no-alloc"]
+categories = ["web-programming", "network-programming"]
+
+[dependencies]
+bytes = "1"
+smallvec = "1"
+
+[dev-dependencies]
+# used only in tests/examples
